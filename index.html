@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide MU Premium - O Portal Definitivo</title>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração de Tema Customizado -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        mu: {
+                            gold: '#D4AF37',
+                            orange: '#FF6B00',
+                            dark: '#0f172a',
+                            darker: '#020617'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Framer Motion & Lucide Icons -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: white; }
+        
+        /* Efeito de Partículas no Hero */
+        .hero-particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-mu-darker text-slate-200 antialiased">
+
+    <!-- NAV BAR -->
+    <nav class="fixed w-full z-50 bg-mu-dark/90 backdrop-blur-md border-b border-mu-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <span class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-mu-gold to-orange-500 glow-text">
+                        GUIDE MU PREMIUM
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="bg-mu-gold/10 text-mu-gold hover:bg-mu-gold/20 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 border border-mu-gold/30">HOME</a>
+                        <a href="#" class="text-gray-300 hover:text-mu-gold hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-colors">GUIAS</a>
+                        <a href="#" class="text-gray-300 hover:text-mu-gold hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-colors">PERSONAGENS</a>
+                        <a href="#" class="text-gray-300 hover:text-mu-gold hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-colors">ITEMS</a>
+                        <a href="#" class="text-gray-300 hover:text-mu-gold hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-colors">MAPAS</a>
+                        <a href="#" class="text-gray-300 hover:text-mu-gold hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-colors">SERVIDORES</a>
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+                <div class="hidden md:block">
+                    <button class="bg-mu-gold hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded shadow-lg shadow-yellow-900/50 transition-transform transform hover:-translate-y-0.5">
+                        LOGIN ADMIN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+        <div class="hero-particles"></div>
+        <div class="absolute inset-0 bg-[url('https://files.mutv.net/images/muonline-bg-wallpapers/muonline-hero.jpg')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
+        
+        <motion.div 
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            class="relative z-10 text-center px-4 max-w-4xl mx-auto"
+        >
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-white">
+                Domine <span class="text-transparent bg-clip-text bg-gradient-to-r from-mu-gold to-red-500">MU Online</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto mb-10">
+                O guia mais completo, detalhado e atualizado para o seu jogo. Informações premium, calculadoras e ferramentas exclusivas.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-mu-gold hover:bg-yellow-600 text-black font-bold py-4 px-8 rounded-lg shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    <i data-lucide="book-open"></i> Começar Guia
+                </button>
+                <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold py-4 px-8 rounded-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    <i data-lucide="video"></i> Ver Destaques
+                </button>
+            </div>
+        </motion.div>
+    </section>
+
+    <!-- STATS / TOOLS QUICK LINK -->
+    <section class="py-8 bg-mu-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="p-4 rounded-xl bg-gradient-to-br from-blue-900/20 to-transparent border border-blue-500/20 hover:border-blue-500/50 transition-all group cursor-pointer">
+                <div class="text-blue-400 mb-1"><i data-lucide="calculator" class="w-6 h-6 inline"></i></div>
+                <div class="font-bold text-blue-100 group-hover:text-white">Calculadora EXP</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gradient-to-br from-purple-900/20 to-transparent border border-purple-500/20 hover:border-purple-500/50 transition-all group cursor-pointer">
+                <div class="text-purple-400 mb-1"><i data-lucide="refresh-cw" class="w-6 h-6 inline"></i></div>
+                <div class="font-bold text-purple-100 group-hover:text-white">Reset Master</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gradient-to-br from-green-900/20 to-transparent border border-green-500/20 hover:border-green-500/50 transition-all group cursor-pointer">
+                <div class="text-green-400 mb-1"><i data-lucide="swords" class="w-6 h-6 inline"></i></div>
+                <div class="font-bold text-green-100 group-hover:text-white">Builds PvP</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gradient-to-br from-red-900/20 to-transparent border border-red-500/20 hover:border-red-500/50 transition-all group cursor-pointer">
+                <div class="text-red-400 mb-1"><i data-lucide="trophy" class="w-6 h-6 inline"></i></div>
+                <div class="font-bold text-red-100 group-hover:text-white">Boss Timer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        
+        <!-- NEWS SECTION -->
+        <div class="flex justify-between items-end mb-8 border-b border-gray-800 pb-4">
+            <div>
+                <h2 class="text-3xl font-bold text-white mb-2 flex items-center gap-2">
+                    <i data-lucide="newspaper" class="text-mu-gold"></i> Notícias Oficiais
+                </h2>
+                <p class="text-gray-400">As últimas atualizações e eventos do servidor.</p>
+            </div>
+            <a href="#" class="text-mu-gold hover:text-white flex items-center gap-1 text-sm font-semibold transition-colors">
+                Ver todas <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            <!-- News Card 1 -->
+            <article class="group relative bg-mu-dark rounded-xl overflow-hidden border border-gray-800 hover:border-mu-gold transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                    <img src="https://wallpapers.com/images/hd/mu-online-characters-art-2l7w4x5y8z9a1b2c.jpg" alt="News 1" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                    <div class="absolute top-2 right-2 bg-mu-gold text-black text-xs font-bold px-2 py-1 rounded">EVENTO</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                        <span>24 OUT 2023</span>
+                        <span>•</span>
+                        <span>AUTOR ADM</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-mu-gold transition-colors">Lore: A Lenda dos Dragões</h3>
+                    <p class="text-gray-400 text-sm line-clamp-3">Nova atualização de Lore lançada para todos os servidores de nível médio...</p>
+                </div>
+            </article>
+
+            <!-- News Card 2 -->
+            <article class="group relative bg-mu-dark rounded-xl overflow-hidden border border-gray-800 hover:border-mu-gold transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                 <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                    <img src="https://i.pinimg.com/originals/c8/0f/5a/c80f5a46322c740748250e4c3926792d.jpg" alt="News 2" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                     <div class="absolute top-2 right-2 bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded">PATCH NOTES</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                        <span>22 OUT 2023</span>
+                        <span>•</span>
+                        <span>DEV TEAM</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-mu-gold transition-colors">Balanceamento das Classes</h3>
+                    <p class="text-gray-400 text-sm line-clamp-3">Alterações significativas nas Skills de Elite para Dark Wizard e Assassin.</p>
+                </div>
+            </article>
+
+             <!-- News Card 3 -->
+             <article class="group relative bg-mu-dark rounded-xl overflow-hidden border border-gray-800 hover:border-mu-gold transition-all duration-300 hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                 <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                    <img src="https://wallpaperaccess.com/full/1535784.jpg" alt="News 3" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                     <div class="absolute top-2 right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">NOVO MAPA</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                        <span>20 OUT 2023</span>
+                        <span>•</span>
+                        <span>ADM TEAM</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-mu-gold transition-colors">Abertura: Lighthalzen</h3>
+                    <p class="text-gray-400 text-sm line-clamp-3">Novo continente explorable com novos itens de drop exclusivo para classes S.</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- CLASSES SECTION -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-white mb-8 pl-4 border-l-4 border-mu-gold">Escolha sua Classe</h2>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+                <!-- Class Item -->
+                <div class="group relative aspect-square bg-mu-dark rounded-lg border border-gray-800 overflow-hidden hover:border-mu-gold cursor-pointer transition-all hover:transform hover:-translate-y-1">
+                    <img src="https://i.ytimg.com/vi/yPqXgqMjVqU/maxresdefault.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-3">
+                        <span class="text-white font-bold text-sm block group-hover:text-mu-gold">Dark Knight</span>
+                    </div>
+                </div>
+                <!-- Class Item -->
+                <div class="group relative aspect-square bg-mu-dark rounded-lg border border-gray-800 overflow-hidden hover:border-mu-gold cursor-pointer transition-all hover:transform hover:-translate-y-1">
+                    <img src="https://i.ytimg.com/vi/VqQJ3Z6r6WY/maxresdefault.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-3">
+                        <span class="text-white font-bold text-sm block group-hover:text-mu-gold">Dark Wizard</span>
+                    </div>
+                </div>
+                 <!-- Class Item -->
+                 <div class="group relative aspect-square bg-mu-dark rounded-lg border border-gray-800 overflow-hidden hover:border-mu-gold cursor-pointer transition-all hover:transform hover:-translate-y-1">
+                    <img src="https://i.ytimg.com/vi/bCkKzq6qQ3c/maxresdefault.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-3">
+                        <span class="text-white font-bold text-sm block group-hover:text-mu-gold">Elf Lord</span>
+                    </div>
+                </div>
+                 <!-- Class Item -->
+                 <div class="group relative aspect-square bg-mu-dark rounded-lg border border-gray-800 overflow-hidden hover:border-mu-gold cursor-pointer transition-all hover:transform hover:-translate-y-1">
+                    <img src="https://i.ytimg.com/vi/qXq6Q3c7Q3c/maxresdefault.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity grayscale opacity-40">
+                    <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-3">
+                        <span class="text-gray-400 font-bold text-sm block">+3 Classes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-mu-dark border-t border-gray-800 pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <span class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-mu-gold to-orange-500">GUIDE MU</span>
+                <p class="text-gray-500 mt-4 text-sm">O portal definitivo para jogadores brasileiros de MU Online. Conteúdo premium e comunidade ativa.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Navegação</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-mu-gold">Guia Geral</a></li>
+                    <li><a href="#" class="hover:text-mu-gold">Personagens</a></li>
+                    <li><a href="#" class="hover:text-mu-gold">Mapas</a></li>
+                    <li><a href="#" class="hover:text-mu-gold">Itens</a></li>
+                </ul>
+            </div>
+             <div>
+                <h4 class="text-white font-bold mb-4">Comunidade</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-mu-gold">Discord Oficial</a></li>
+                    <li><a href="#" class="hover:text-mu-gold">Fórum</a></li>
+                    <li><a href="#" class="hover:text-mu-gold">Servidores Recomendados</a></li>
+                </ul>
+            </div>
+            <div>
+                 <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                 <div class="flex">
+                     <input type="email" placeholder="Seu email..." class="bg-gray-800 text-white px-4 py-2 rounded-l-md outline-none w-full focus:ring-1 focus:ring-mu-gold">
+                     <button class="bg-mu-gold text-black px-4 py-2 rounded-r-md font-bold hover:bg-yellow-600">OK</button>
+                 </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm pt-8 border-t border-gray-800">
+            &copy; 2023 Guide MU Premium. Feito para a Comunidade.
+        </div>
+    </footer>
+
+    <!-- Scripts de Inicialização -->
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+        
+        // Pequena animação de scroll suave (opcional)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
